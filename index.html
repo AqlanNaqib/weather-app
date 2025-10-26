@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta http-equiv="X-UA-Compatible" content="ie=edge" />
+<title>Weather App</title>
+<style>
+h1,
+h2,
+h3 {
+text-align: center;
+font-family: Helvetica, Arial, sans-serif;
+}
+h1 {
+color: #1a64d6;
+font-size: 34px;
+line-height: 48px;
+margin: 0;
+}
+h2 {
+margin: 0;
+font-size: 34px;
+line-height: 48px;
+font-weight: 400;
+}
+ul {
+padding: 0;
+}
+li {
+list-style: none;
+text-align: center;
+padding: 10px 0;
+border-radius: 10px;
+transition: all 200ms ease-in-out;
+max-width: 400px;
+margin: 0 auto;
+}
+li:hover {
+background: #fffbef;
+}
+p {
+font-size: 18px;
+opacity: 0.7;
+text-align: center;
+font-family: monospace;
+}
+button {
+display: block;
+margin: 20px auto;
+border: 1px solid #1a64d6;
+background: #1a64d6;
+color: #fff;
+font-size: 16px;
+line-height: 22px;
+padding: 16px 24px;
+border-radius: 30px;
+transition: all 200ms ease;
+box-shadow: rgba(37, 39, 89, 0.08) 0px 8px 8px 0;
+cursor: pointer;
+}
+button:hover {
+background: white;
+color: #1a64d6;
+border: 1px solid #1a64d6;
+}
+</style>
+</head>
+<body>
+<h1 id="cityWeather">
+🌤
+<br /> Currently 21° in Tokyo
+</h1>
+<h2 id="temperature">13° / <strong>23°</strong></h2>
+<ul>
+<li>
+<h3 id="day1Title">
+🌧Tomorrow
+</h3>
+<p id="day1Temp">10° / <strong>22°</strong></p>
+</li>
+<li>
+<h3 id="day2Title">
+🌥 Saturday
+</h3>
+<p id="day2Temp">15° / <strong>17°</strong></p>
+</li>
+<li>
+<h3 id="day3Title">☀️
+Sunday
+</h3>
+<p id="day3Temp">25° / <strong>28°</strong></p>
+</li>
+</ul>
+<button>
+Change city
+</button>
+<p>
+Coded by Aqlan Naqib
+</p>
+<script>
+let cities = [
+  {
+    name: "Tokyo",
+    emoji: "🌤",
+    current: 21,
+    temp: "13° / 23°",
+    day1: { title: "🌧Tomorrow", temp: "10° / 22°" },
+    day2: { title: "🌥 Saturday", temp: "15° / 17°" },
+    day3: { title: "☀️ Sunday", temp: "25° / 28°" }
+  },
+  {
+    name: "Paris",
+    emoji: "⛅",
+    current: 15,
+    temp: "12° / 18°",
+    day1: { title: "☁️ Tomorrow", temp: "11° / 17°" },
+    day2: { title: "🌧 Saturday", temp: "10° / 16°" },
+    day3: { title: "☀️ Sunday", temp: "14° / 19°" }
+  },
+  {
+    name: "New York",
+    emoji: "🌧",
+    current: 18,
+    temp: "15° / 22°",
+    day1: { title: "⛅ Tomorrow", temp: "16° / 23°" },
+    day2: { title: "☀️ Saturday", temp: "18° / 25°" },
+    day3: { title: "🌤 Sunday", temp: "17° / 24°" }
+  },
+  {
+    name: "Sheffield",
+    emoji: "🌦",
+    current: 12,
+    temp: "8° / 15°",
+    day1: { title: "☁️ Tomorrow", temp: "9° / 14°" },
+    day2: { title: "🌧 Saturday", temp: "7° / 13°" },
+    day3: { title: "⛅ Sunday", temp: "10° / 16°" }
+  },
+  {
+    name: "London",
+    emoji: "🌫",
+    current: 14,
+    temp: "10° / 18°",
+    day1: { title: "☁️ Tomorrow", temp: "11° / 17°" },
+    day2: { title: "🌦 Saturday", temp: "9° / 16°" },
+    day3: { title: "☀️ Sunday", temp: "12° / 19°" }
+  }
+];
+
+let currentCityIndex = 0;
+
+function updateWeather() {
+  let city = cities[currentCityIndex];
+  
+  document.getElementById("cityWeather").innerHTML = 
+    city.emoji + "<br /> Currently " + city.current + "° in " + city.name;
+  document.getElementById("temperature").innerHTML = city.temp;
+  
+  document.getElementById("day1Title").innerHTML = city.day1.title;
+  document.getElementById("day1Temp").innerHTML = city.day1.temp;
+  
+  document.getElementById("day2Title").innerHTML = city.day2.title;
+  document.getElementById("day2Temp").innerHTML = city.day2.temp;
+  
+  document.getElementById("day3Title").innerHTML = city.day3.title;
+  document.getElementById("day3Temp").innerHTML = city.day3.temp;
+}
+
+function apply() {
+  currentCityIndex = (currentCityIndex + 1) % cities.length;
+  updateWeather();
+}
+
+let applyButton = document.querySelector("button");
+applyButton.addEventListener("click", apply);
+</script>
+</body>
+</html>
